@@ -1,0 +1,31 @@
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: role-template-halo-site-sync-export
+  labels:
+    halo.run/role-template: 'true'
+  annotations:
+    rbac.authorization.halo.run/module: 站点同步
+    rbac.authorization.halo.run/display-name: 读取同步源
+rules:
+  - apiGroups: ['console.api.site-sync.halo.run']
+    resources: ['manifest', 'media']
+    verbs: ['get', 'list']
+---
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: role-template-halo-site-sync-manage
+  labels:
+    halo.run/role-template: 'true'
+  annotations:
+    rbac.authorization.halo.run/module: 站点同步
+    rbac.authorization.halo.run/display-name: 管理同步任务（可写入站点内容和设置）
+    rbac.authorization.halo.run/ui-permissions: '["plugin:halo-site-sync:manage"]'
+rules:
+  - apiGroups: ['console.api.site-sync.halo.run']
+    resources: ['status']
+    verbs: ['get', 'list']
+  - apiGroups: ['console.api.site-sync.halo.run']
+    resources: ['preview', 'sync', 'settings']
+    verbs: ['create']

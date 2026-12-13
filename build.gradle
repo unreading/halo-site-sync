@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+}
+
+group = 'run.sitesync'
+version = '0.1.0'
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    compileOnly platform('run.halo.tools.platform:plugin:2.27.2')
+    compileOnly 'run.halo.app:api'
+    testImplementation platform('run.halo.tools.platform:plugin:2.27.2')
+    testImplementation 'run.halo.app:api'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-parameters')
+    options.release = 21
+}
+
+test { useJUnitPlatform() }
+
+processResources {
+    from('ui/build/dist') { into 'ui' }
+}
+
+jar {
+    archiveBaseName = 'halo-site-sync'
+    doFirst {
+        if (!file('ui/build/dist/main.js').isFile()) {
+            throw new GradleException('Build the Halo console in ui/ first.')
+        }
+    }
+    manifest {
+        attributes 'Plugin-Id': 'halo-site-sync', 'Plugin-Version': project.version,
+                'Plugin-Class': 'run.sitesync.SitePlugin'
+    }
+}

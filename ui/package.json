@@ -1,0 +1,28 @@
+{
+  "name": "halo-site-sync-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit",
+    "build": "npm run typecheck && vite build"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0"
+  },
+  "dependencies": {
+    "@halo-dev/api-client": "2.27.0",
+    "@halo-dev/components": "2.27.0",
+    "@halo-dev/ui-shared": "2.27.0",
+    "axios": "1.16.1",
+    "vue": "3.5.41",
+    "vue-router": "5.1.0"
+  },
+  "devDependencies": {
+    "@halo-dev/ui-plugin-bundler-kit": "2.27.0",
+    "@vitejs/plugin-vue": "6.0.8",
+    "typescript": "6.0.3",
+    "vite": "8.2.0",
+    "vue-tsc": "3.3.9"
+  }
+}

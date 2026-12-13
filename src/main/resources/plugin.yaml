@@ -1,0 +1,12 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  name: halo-site-sync
+spec:
+  displayName: Halo Site Sync
+  description: 在两个受信任的 Halo 站点之间按范围预检和单向拉取资源，支持手动与定时执行。
+  version: 0.1.0
+  requires: '>=2.27.2'
+  enabled: false
+  author:
+    name: Halo Site Sync contributors
